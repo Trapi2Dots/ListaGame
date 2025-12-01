@@ -1,0 +1,4 @@
+repository "Lista Greece 2025-11-02_22-20-21/Lista Greece@5773388839625@cloud"
+  path "/"
+    br "/main"
+    co "/main"
