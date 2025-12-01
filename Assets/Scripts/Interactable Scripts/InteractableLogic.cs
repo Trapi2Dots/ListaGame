@@ -95,7 +95,7 @@ public class InteractableLogic : MonoBehaviour
     public void WifeAction()
     {
         hasTalkedToWife = true;
-        if (hasTalkedToChild && hasTalkedToDad && endingID != 6)
+        if (hasTalkedToChild && hasTalkedToDad && endingID == 0)
         {
             endingID = 1; /* Talk to family */
         }
@@ -103,12 +103,12 @@ public class InteractableLogic : MonoBehaviour
     public void ChildAction()
     {
         hasTalkedToChild = true;
-        if (heldItemIndex == 103 && endingID != 6)
+        if (heldItemIndex == 103 && endingID == 0)
         {
             endingID = 4;
             isSpecialInteracion = true;
         }
-        else if (hasTalkedToDad && hasTalkedToWife && endingID != 6)
+        else if (hasTalkedToDad && hasTalkedToWife && endingID == 0)
         {
             endingID = 1; /* Talk to family */
         }
@@ -116,7 +116,7 @@ public class InteractableLogic : MonoBehaviour
     public void DadAction()
     {
         hasTalkedToDad = true;
-        if (hasTalkedToChild && hasTalkedToWife && endingID != 6)
+        if (hasTalkedToChild && hasTalkedToWife && endingID == 0)
         {
             endingID = 1; /* Talk to family */
         }
@@ -125,14 +125,14 @@ public class InteractableLogic : MonoBehaviour
     // Other character actions
     public void JohnBusinessAction()
     {
-        if (heldItemIndex == 100 /*Knife*/ && endingID != 6)
+        if (heldItemIndex == 100 /*Knife*/ && endingID == 0)
         {
             endingID = 5 /*Kill capitalist*/;
         }
     }
     public void CornerstoreAlcoholicAction()
     {
-        if (heldItemIndex == 104/*Hot dog*/ && endingID != 6)
+        if (heldItemIndex == 104/*Hot dog*/ && endingID == 0)
         {
             endingID = 3; /* Run off with alcoholic */
             isSpecialInteracion = true;
@@ -140,7 +140,7 @@ public class InteractableLogic : MonoBehaviour
     }
     public void CheckForLateEndings()
     {
-        if (killCount >= 19 && endingID != 6)
+        if (killCount >= 19 && endingID == 0)
         {
             // Kill Everybody
             endingID = 9;
@@ -156,13 +156,16 @@ public class InteractableLogic : MonoBehaviour
     }
     public void CloneAction()
     {
-        endingID = 7; /* Click clone*/
+        if (endingID == 0)
+        {
+            endingID = 7; /* Click clone*/
+        }
     }
     public void MouseAction(GameObject mouse)
     {
         InteractableMovement interactableMovement = mouse.GetComponent<InteractableMovement>();
         InteractableInfo info = mouse.GetComponent<InteractableInfo>();
-        if (heldItemIndex == 102 /*Cat*/ && endingID != 6)
+        if (heldItemIndex == 102 /*Cat*/ && endingID == 0)
         {
             endingID = 8; /*Kill mickey mouse */
 
